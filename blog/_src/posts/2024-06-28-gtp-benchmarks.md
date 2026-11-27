@@ -71,7 +71,7 @@ results in a working program.
 A benchmark with `N` modules generates `2^N` partially-typed
 programs that sample the space of gradual possibilities:
 
-<img src="/img/gtp-lattice.png" width="50%" />
+<img src="/blog/img/gtp-lattice.png" width="50%" />
 
 The table below is a birds-eye view of the benchmarks.
 It lists their name, purpose, and characteristics:
@@ -88,7 +88,7 @@ object types (Obj),
 or class types (Cls)
 across any untyped boundary:
 
-<img src="/img/gtp-programs.png" />
+<img src="/blog/img/gtp-programs.png" />
 
 For more details, see [the paper](https://users.cs.utah.edu/~blg/publications/publications.html#g-rep-2023).
 
