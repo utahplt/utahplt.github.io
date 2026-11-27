@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>A Fistful of Abstract Values: Crafting the Transformers Compilers Actually Need</title>
+    <meta name="description" content="...">
+    <meta name="author"      content="Utah PLT">
+    <meta name="keywords"    content="">
+    <meta name="viewport"    content="width=device-width, initial-scale=1.0">
+    <link rel="icon"      href="/blog/favicon.ico">
+    <link rel="canonical" href="https://utahplt.github.io/blog/2026/11/a-fistful-of-abstract-values-crafting-the-transformers-compilers-actually-need.html">
+    <link rel="next" href="/blog/2026/07/curry-festschrift-book-on-internet-archive.html">
+
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="/blog/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/blog/css/pygments.css">
+    <link rel="stylesheet" type="text/css" href="/blog/css/scribble.css">
+    <link rel="stylesheet" type="text/css" href="/blog/css/custom.css">
+    <!-- Feeds -->
+    <link rel="alternate" type="application/atom+xml" href="/blog/feeds/all.atom.xml" title="Atom Feed">
+    <link rel="alternate" type="application/rss+xml" href="/blog/feeds/all.rss.xml" title="RSS Feed">
+  </head>
+  <body>
+
+    <div class="container">
+      <div class="row">
+        <!-- Main column -->
+        <div id="content" class="col-md-9">
+          <a href="https://www-old.cs.utah.edu/plt/">
+          <H1>
+          <img src="/blog/img/utahplt.svg" style="margin: -10px 0 -60px -40px;" width="40%" alt="[Utah PLT logo]">
+          </H1>
+          </a>
+        </div>
+        <div id="content" class="col-md-3">
+        </div>
+        <div class="col-md-3">
+          <a href="/blog/feeds/all.rss.xml">
+            <img class="pt-3" style="height: 55px;" src="/blog/img/rss.png" alt="rss feed">
+          </a>
+        </div>
+      </div>
+      <div class="row">
+        <div id="content" class="col-md-12">
+          <article>
+  <header>
+    <h2>A Fistful of Abstract Values: Crafting the Transformers Compilers Actually Need</h2>
+    <p class='date-and-tags'>
+<time datetime="2026-11-26" pubdate="true">2026-11-26</time> :: <span class="tags"></span></p>
+  </header>
+  <!-- more-->
+
+<p>Wouldn&rsquo;t it be nice to auto-tune dataflow analysis so that it maximizes precision on the code you actually wrote?</p>
+
+<p>Compilers today use a small set of transfer functions, one per instruction, to analyze any program. This is sound, but imprecise. Consider the code fragment <code>x&amp;(x-1)</code>: the lowest bit must be 0, but instruction-by-instruction reasoning cannot see this!</p>
+
+<p>At POPL 2027, we introduce a framework that uses profiling and lightweight formal methods to improve precision on the abstract values that arise in practice when LLVM is used to optimize a corpus of over 68,000 programs (llvm-opt-benchmark). On the KnownBits domain, we discover millions of new bits with only a minor increase in analysis cost, 1.6% median slowdown.</p>
+
+<p>The key idea, which took <strong>months of failure</strong> to arrive at, is that <strong>only a tiny fraction of the abstract domain</strong> shows up in practice. So instead of making better transformers, we pre-compute a lookup table of best-abstract-outputs for the interesting inputs. The tables are remarkably small: only 20,000 entries for KnownBits after profiling several million instruction sequences.</p>
+
+<p>Simple solutions to complex problems are often overlooked. Hence we call our framework <strong>SimplyTheBest</strong>.</p>
+
+<p>Pre-print: <a href="https://users.cs.utah.edu/~blg/publications/xsynth/kpfrdg-popl-2027.pdf">https://users.cs.utah.edu/~blg/publications/xsynth/kpfrdg-popl-2027.pdf</a></p>
+
+<p>Cross-post: <a href="https://www.linkedin.com/posts/ben-greenman-71b7953a0_wouldnt-it-be-nice-to-auto-tune-dataflow-share-7532109143218929664-7sdZ/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAGJcEscBCvJ7DHNYN2Ibv5xQuTf19fh2sIU">https://www.linkedin.com/posts/ben-greenman-71b7953a0_wouldnt-it-be-nice-to-auto-tune-dataflow-share-7532109143218929664-7sdZ/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAGJcEscBCvJ7DHNYN2Ibv5xQuTf19fh2sIU</a></p>
+
+<hr />
+
+<p><img src="/blog/img/stb-pattern.png" width="90%" /></p>
+  <footer>
+  </footer>
+</article>
+        </div>
+      </div>
+      <footer>
+        <hr />
+        <p>Site generated
+        by <a href="https://github.com/greghendershott/frog">Frog</a>,
+        the <strong>fr</strong>ozen bl<strong>og</strong> tool.</p>
+        <div class="col-md-12">
+          <img src="/blog/img/logo.gif" width="10%" alt="[Utah PLT logo]"/>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
